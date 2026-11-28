@@ -25,7 +25,7 @@ jobs:
             -project Zirbe.xcodeproj \
             -target Zirbe \
             -sdk iphoneos \
-            -configuration Release \
+            -configuration Debug \
             SYMROOT="$RUNNER_TEMP/dd" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
@@ -47,13 +47,13 @@ jobs:
           mkdir -p out/Payload
           cp -R "$APP" out/Payload/
           cd out
-          zip -qry Zirbe-unsigned.ipa Payload
-          ls -lh Zirbe-unsigned.ipa
+          zip -qry Zirbe-demo-unsigned.ipa Payload
+          ls -lh Zirbe-demo-unsigned.ipa
 
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: Zirbe-ipa
+          name: Zirbe-demo-ipa
           path: out/*.ipa
           if-no-files-found: error
 
