@@ -18,12 +18,9 @@ public enum DemoMode {
     public static let userDefaultsKey = "demoMode"
 
     public static var isActive: Bool {
-        #if DEBUG
+        // probe build: 始终进入演示收件箱，方便在真机上查看界面
         if ProcessInfo.processInfo.arguments.contains("--demo") { return true }
-        return UserDefaults.standard.bool(forKey: userDefaultsKey)
-        #else
-        return false
-        #endif
+        return true
     }
 
     /// Whether to open the top conversation on launch, for capturing the thread
